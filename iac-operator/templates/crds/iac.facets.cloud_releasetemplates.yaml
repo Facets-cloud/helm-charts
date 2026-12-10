@@ -1565,6 +1565,35 @@ spec:
                     description: ServiceAccountName specifies the service account
                       to run pods as
                     type: string
+                  serviceAccountToken:
+                    description: |-
+                      ServiceAccountToken projects the pod's own service account token into the phase
+                      container. Keyless cloud credentials read it, e.g. a GCP workload identity
+                      federation config with credential_source.file pointing at <mountPath>/token: the
+                      kubelet rotates the file and Google's libraries re-read it, so nothing in the
+                      pod handles long-lived keys.
+                    properties:
+                      audience:
+                        description: |-
+                          Audience the token is issued for; the relying party (e.g. the GCP pool provider)
+                          accepts only this audience.
+                        minLength: 1
+                        type: string
+                      expirationSeconds:
+                        description: ExpirationSeconds is the token lifetime; the
+                          kubelet refreshes it at 80%.
+                        format: int64
+                        minimum: 600
+                        type: integer
+                      mountPath:
+                        description: MountPath is the directory the token is mounted
+                          in, as the file "token".
+                        pattern: ^/[^:]*$
+                        type: string
+                    required:
+                    - audience
+                    - mountPath
+                    type: object
                   tolerations:
                     description: Tolerations allows pods to schedule onto nodes with
                       matching taints
