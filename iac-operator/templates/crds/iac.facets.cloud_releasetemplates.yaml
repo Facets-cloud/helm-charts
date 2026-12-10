@@ -119,6 +119,16 @@ spec:
                         backend), not state rm/import/mv or force-unlock (they would act on the local copy).
                         Ignored on phases that do not hold the environment lock.
                       type: boolean
+                    stateOnly:
+                      default: false
+                      description: |-
+                        StateOnly marks a phase that works on the state backend alone, such as
+                        force-unlock. The pod generates only backend.tf and initialises the backend:
+                        the blueprint is not rendered, so a resource that fails to generate cannot stop
+                        the phase, and it never creates a workspace. Its commands must not plan, apply
+                        or read module outputs. A template with a state-only lock-holding phase never runs
+                        in parallel, whatever parallelDetach says.
+                      type: boolean
                     terraformOptions:
                       description: |-
                         TerraformOptions configures Terraform CLI flags for this phase
