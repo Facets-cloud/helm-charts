@@ -43,3 +43,8 @@ affinity: {}
 env: {}
   # asdasdads: asdasdasdas
   # asdasdasqweq: asdasffsd
+
+# Environment variables from Secrets or ConfigMaps. Use this for sensitive values.
+envFrom: []
+  # - secretRef:
+  #     name: my-secret
